@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import ChapterFourPage from './ChapterFourPage';
 
 const CONFETTI_COLORS = [
   'bg-red-500',
@@ -43,6 +44,12 @@ function RedConfetti() {
 }
 
 export default function ChapterThreePage({ onBack }) {
+  const [showChapterFour, setShowChapterFour] = useState(false);
+
+  if (showChapterFour) {
+    return <ChapterFourPage onBack={() => setShowChapterFour(false)} />;
+  }
+
   return (
     <div className="relative min-h-screen w-full bg-neutral-950 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-950/60 via-neutral-950 to-black text-white flex flex-col items-center justify-center p-6 overflow-hidden">
       <RedConfetti />
@@ -74,13 +81,20 @@ export default function ChapterThreePage({ onBack }) {
           </p>
         </div>
 
-        <div className="pt-2 flex justify-center">
+        <div className="pt-2 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={onBack}
             className="px-6 py-2.5 rounded-xl bg-neutral-800 hover:bg-red-600 text-xs font-semibold uppercase tracking-wider text-neutral-300 hover:text-white transition-all duration-150 cursor-pointer"
           >
             Back
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowChapterFour(true)}
+            className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-red-600/30 transition-all duration-150 cursor-pointer"
+          >
+            Next
           </button>
         </div>
       </div>

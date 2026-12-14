@@ -244,7 +244,14 @@ export default function ChapterTwoPage({ onBack }) {
           </div>
         )}
 
-        <div className="pt-2 flex justify-center">
+        <div className="pt-2 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="px-6 py-2.5 rounded-xl bg-neutral-800 hover:bg-red-600 text-xs font-semibold uppercase tracking-wider text-neutral-300 hover:text-white transition-all duration-150 cursor-pointer"
+          >
+            Back
+          </button>
           <button
             type="button"
             onClick={() => setShowChapterThree(true)}
