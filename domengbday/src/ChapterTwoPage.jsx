@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from 'react';
+import ChapterThreePage from './ChapterThreePage';
 
 const CONFETTI_COLORS = [
   'bg-red-500',
@@ -79,6 +80,7 @@ export default function ChapterTwoPage({ onBack }) {
   const [enlargedMemory, setEnlargedMemory] = useState(null);
   const [showSecretModal, setShowSecretModal] = useState(false);
   const [secretAutoOpened, setSecretAutoOpened] = useState(false);
+  const [showChapterThree, setShowChapterThree] = useState(false);
 
   const handleCardClick = (index, id) => {
     setClearedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -100,6 +102,10 @@ export default function ChapterTwoPage({ onBack }) {
       setShowSecretModal(true);
     }
   }, [allUnlocked, secretAutoOpened]);
+
+  if (showChapterThree) {
+    return <ChapterThreePage onBack={() => setShowChapterThree(false)} />;
+  }
 
   return (
     <div className="relative min-h-screen w-full bg-neutral-950 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-950/60 via-neutral-950 to-black text-white flex flex-col items-center justify-center p-6 overflow-hidden">
@@ -241,10 +247,10 @@ export default function ChapterTwoPage({ onBack }) {
         <div className="pt-2 flex justify-center">
           <button
             type="button"
-            onClick={onBack}
-            className="px-6 py-2.5 rounded-xl bg-neutral-800 hover:bg-red-600 text-xs font-semibold uppercase tracking-wider text-neutral-300 hover:text-white transition-all duration-150 cursor-pointer"
+            onClick={() => setShowChapterThree(true)}
+            className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-xs font-semibold uppercase tracking-wider text-white shadow-lg shadow-red-600/30 transition-all duration-150 cursor-pointer"
           >
-            Back
+            Next
           </button>
         </div>
       </div>
