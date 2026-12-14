@@ -49,7 +49,7 @@ const VOICE_GREETINGS = [
     id: 6,
     name: 'Jex',
     avatar: 'jex.webp',
-    audio: 'voice6.mp3',
+    audio: 'jex.mp3',
   },
 ];
 
