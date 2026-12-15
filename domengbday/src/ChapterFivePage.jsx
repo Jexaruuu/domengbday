@@ -15,8 +15,17 @@ const LETTER_BG_IMAGE_URL = 'scroll.png';
 const LETTER_TITLE_PREFIX = 'Happy Birthday,';
 const LETTER_TITLE_NAMES = ['Dong!', 'Domeng!', 'Tres!', 'Ga!'];
 const LETTER_SUBCAPTION = 'A special note made just for you.';
-const LETTER_BODY =
-  'Happy Birthday, Dong! Salamat sa lahat ng memories, tawanan, at sa palaging pagiging nandiyan para sa akin. Sana matupad lahat ng mga pangarap at wishes mo sa buhay. Nandito lang ako palagi para sa iyo!';
+
+const LETTER_PARAGRAPHS = [
+  "hi donggg, happy happiest birthday to you, my loveee!! 🤍",
+  "first of all, thank youuu for coming into my life. thank you for loving me the way you do, for taking care of me, for spoiling me, for making efforts just to make me happy, and most especially, for always being there whenever i'm not okay. i hope you know how much i appreciate everything u do for me, even the smallest things. sometimes, hindi ko man nasasabi nang maayos, but please know that i notice every little effort, every reassurance, every time you choose to understand me, and every little thing you do just to make me feel loved.",
+  "i'm always grateful kasi God gave me someone like you. a Domeng who's so kind, gentle, patient, understanding, loving, and handsome syempre HAHAHA. you have no idea how much it means to me to have someone like you in my life. after everything i've been through, it's such a beautiful feeling to finally experience a kind of love that doesn't make me question if my feelings are too much. someone who makes me feel safe, heard, and understood. thank you for treating my heart with so much gentleness, dong.",
+  "on your special day, i pray that God gives you all the happiness your heart deserves. i hope He continues to guide you in every decision you make, protect you wherever you go, and bless you with the things you've been silently praying for. sana lahat ng pagod mo will eventually turn into something beautiful, and sana you never lose yourself while chasing all your dreams. i'm always proud of you, dong, even for the little things that you sometimes don't give yourself enough credit for.",
+  "i want you to know na hindi lang ako nandito para sa happy moments mo. i'll be here even on days when things don't go as planned, when you're tired, when you feel lost, or when everything gets a little too heavy. you don't always have to be strong around me, okay? you can rest, you can be vulnerable, and you can let me take care of you, too. i want to be someone you can run to, someone you can share your worries with, and someone who will always remind you that you don't have to go through everything alone.",
+  "i know i'm not perfect, and i know there are times na hindi rin ako madaling intindihin, but i hope you never doubt how genuine my love is for you. i want to grow with you, learn with you, celebrate your achievements, support your dreams, and experience all the little things life has in store for us. i want to see more versions of you as you grow older, and i hope i get to be beside you through all of them.",
+  "happy birthday again, my donggg!! thank you for existing, for choosing me, and for making my life feel a little softer and warmer. i'm so lucky to have you, and if there's one thing i'll never get tired of, it's being grateful that i have you. i love you so so much daddi. enjoy your day my love. you deserve all the good things in this world. MWA MWA!! 🤍",
+];
+
 const LETTER_SIGN = 'With all my love,';
 
 function RedConfetti() {
@@ -183,7 +192,7 @@ export default function ChapterFivePage({ onBack }) {
           </span>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Final <span className="text-red-500">Letter</span>
+            A Special <span className="text-red-500">Letter</span>
           </h1>
 
           <p className="text-neutral-300 text-sm sm:text-base leading-relaxed max-w-md mx-auto">
@@ -195,7 +204,7 @@ export default function ChapterFivePage({ onBack }) {
               src={ENVELOPE_IMAGE_URL}
               alt="Envelope"
               draggable={false}
-              className=" w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_18px_40px_rgba(220,38,38,0.35)]"
+              className="w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_18px_40px_rgba(220,38,38,0.35)]"
             />
 
             <div
@@ -255,29 +264,39 @@ export default function ChapterFivePage({ onBack }) {
             </p>
           </div>
 
-          <div className="relative w-full max-w-5xl min-h-[40rem] sm:min-h-[54rem] flex items-center justify-center">
+          <div className="relative w-full max-w-5xl h-[42rem] sm:h-[54rem] max-h-[92vh] flex items-center justify-center">
             <img
               src={LETTER_BG_IMAGE_URL}
               alt="Letter background"
               draggable={false}
-              className="w-full h-[40rem] sm:h-[54rem] max-h-[96vh] object-fill select-none pointer-events-none"
+              className="w-full h-full object-fill select-none pointer-events-none"
             />
-            <div
-              style={{ color: '#000000' }}
-              className="absolute inset-0 flex flex-col items-center justify-start px-20 sm:px-36 pt-44 sm:pt-56 pb-16 space-y-3 text-black"
-            >
-              <p
+
+          
+            <div className="absolute inset-x-14 sm:inset-x-36 top-32 sm:top-44 bottom-32 sm:bottom-44 flex flex-col items-center">
+              <div
                 style={{ color: '#000000' }}
-                className="text-xs sm:text-base text-black leading-relaxed max-w-md w-full text-justify"
+                className="w-full max-w-md h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-3.5 text-black select-text"
               >
-                {LETTER_BODY}
-              </p>
-              <p
-                style={{ color: '#000000' }}
-                className="text-xs sm:text-sm font-semibold text-black max-w-md w-full text-right"
-              >
-                {LETTER_SIGN}
-              </p>
+                {LETTER_PARAGRAPHS.map((paragraph, idx) => (
+                  <p
+                    key={idx}
+                    style={{ color: '#000000' }}
+                    className={`text-[11px] sm:text-sm text-black leading-relaxed ${
+                      idx === 0 ? 'font-semibold text-left' : 'text-justify'
+                    }`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
+                <p
+                  style={{ color: '#000000' }}
+                  className="pt-2 text-xs sm:text-sm font-semibold text-black text-right"
+                >
+                  {LETTER_SIGN}
+                </p>
+              </div>
             </div>
           </div>
 

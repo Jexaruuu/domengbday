@@ -41,9 +41,9 @@ const VOICE_GREETINGS = [
   },
   {
     id: 5,
-    name: 'Matty',
-    avatar: 'matty.png',
-    audio: 'voice5.mp3',
+    name: 'Rio',
+    avatar: 'rio.png',
+    audio: 'rio4.mp3',
   },
   {
     id: 6,
