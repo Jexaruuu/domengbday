@@ -25,7 +25,7 @@ const VOICE_GREETINGS = [
     id: 2,
     name: 'Sato',
     avatar: 'sato.jpg',
-    audio: 'voice2.mp3',
+    audio: 'sato.mp3',
   },
   {
     id: 3,
@@ -45,8 +45,26 @@ const VOICE_GREETINGS = [
     avatar: 'rio.png',
     audio: 'rio4.mp3',
   },
-  {
+    {
     id: 6,
+    name: 'Reila',
+    avatar: 'reila.png',
+    audio: 'reila.mp3',
+  },
+    {
+    id: 7,
+    name: 'Ems',
+    avatar: 'ems.png',
+    audio: 'ems.mp3',
+  },
+     {
+    id: 8,
+    name: 'Rayn',
+    avatar: 'rayn.png',
+    audio: 'rayn3.mp3',
+  },
+  {
+    id: 9,
     name: 'Jex',
     avatar: 'jex.webp',
     audio: 'jex.mp3',
