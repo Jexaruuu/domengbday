@@ -57,26 +57,44 @@ const VOICE_GREETINGS = [
     avatar: 'ems.png',
     audio: 'ems.mp3',
   },
-     {
+      {
     id: 8,
+    name: 'Medusa',
+    avatar: 'medusa.png',
+    audio: 'medusa.mp3',
+  },
+     {
+    id: 9,
     name: 'Rayn',
     avatar: 'rayn.png',
     audio: 'rayn3.mp3',
   },
        {
-    id: 9,
+    id: 10,
     name: 'Lau',
     avatar: 'lau.jpg',
     audio: 'lau.mp3',
   },
     {
-    id: 10,
+    id: 11,
     name: 'Ordi',
     avatar: 'ordi.jpg',
     audio: 'ordi.mp3',
   },
+      {
+    id: 12,
+    name: 'Mishi',
+    avatar: 'mishi.jpg',
+    audio: 'mishi.mp3',
+  },
+        {
+    id: 13,
+    name: 'Pai',
+    avatar: 'pai.jpg',
+    audio: 'pai.mp3',
+  },
   {
-    id: 11,
+    id: 14,
     name: 'Jex',
     avatar: 'jex.webp',
     audio: 'jex.mp3',
