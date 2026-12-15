@@ -37,7 +37,7 @@ const VOICE_GREETINGS = [
     id: 4,
     name: 'Buko',
     avatar: 'buko.png',
-    audio: 'voice4.mp3',
+    audio: 'buko.mp3',
   },
   {
     id: 5,
@@ -69,8 +69,14 @@ const VOICE_GREETINGS = [
     avatar: 'lau.jpg',
     audio: 'lau.mp3',
   },
-  {
+    {
     id: 10,
+    name: 'Ordi',
+    avatar: 'ordi.jpg',
+    audio: 'ordi.mp3',
+  },
+  {
+    id: 11,
     name: 'Jex',
     avatar: 'jex.webp',
     audio: 'jex.mp3',
