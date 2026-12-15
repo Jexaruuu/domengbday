@@ -63,8 +63,14 @@ const VOICE_GREETINGS = [
     avatar: 'rayn.png',
     audio: 'rayn3.mp3',
   },
-  {
+       {
     id: 9,
+    name: 'Lau',
+    avatar: 'lau.jpg',
+    audio: 'lau.mp3',
+  },
+  {
+    id: 10,
     name: 'Jex',
     avatar: 'jex.webp',
     audio: 'jex.mp3',
