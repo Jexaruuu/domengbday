@@ -113,6 +113,27 @@ const VOICE_GREETINGS = [
   },
 ];
 
+const BONUS_VOICE_GREETINGS = [
+  {
+    id: 17,
+    name: 'Bori',
+    avatar: 'bori.png',
+    audio: 'bori.mp3',
+  },
+    {
+    id: 18,
+    name: 'Shi',
+    avatar: 'shi.png',
+    audio: 'shi.mp3',
+  },
+    {
+    id: 19,
+    name: 'Floo',
+    avatar: 'floo.png',
+    audio: 'floo.mp3',
+  },
+];
+
 function formatTime(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
   const mins = Math.floor(seconds / 60);
@@ -342,23 +363,49 @@ export default function ChapterFourPage({ onBack }) {
   const [canScrollDown, setCanScrollDown] = useState(false);
   const [enlargedAvatar, setEnlargedAvatar] = useState(null);
   const [showChapterFive, setShowChapterFive] = useState(false);
+  const [showWarningAlert, setShowWarningAlert] = useState(false);
+  const [warningDismissed, setWarningDismissed] = useState(false);
+  const [bonusUnlocked, setBonusUnlocked] = useState(false);
   const listRef = useRef(null);
+
+  const visibleGreetings = useMemo(() => {
+    return bonusUnlocked ? [...VOICE_GREETINGS, ...BONUS_VOICE_GREETINGS] : VOICE_GREETINGS;
+  }, [bonusUnlocked]);
 
   const updateScrollIndicators = () => {
     const el = listRef.current;
     if (!el) return;
     setCanScrollUp(el.scrollTop > 4);
-    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 4);
+    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+    setCanScrollDown(!atBottom);
+    if (atBottom && !warningDismissed && !bonusUnlocked) {
+      setShowWarningAlert(true);
+    }
   };
 
   useEffect(() => {
     updateScrollIndicators();
-  }, []);
+  }, [visibleGreetings.length]);
 
   const handleScrollBy = (offset) => {
     const el = listRef.current;
     if (!el) return;
     el.scrollBy({ top: offset, behavior: 'smooth' });
+  };
+
+  const handleListenClick = () => {
+    setBonusUnlocked(true);
+    setShowWarningAlert(false);
+    setWarningDismissed(true);
+    setTimeout(() => {
+      const el = listRef.current;
+      if (el) {
+        el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      }
+      if (BONUS_VOICE_GREETINGS[0]) {
+        setPlayingId(BONUS_VOICE_GREETINGS[0].id);
+      }
+    }, 60);
   };
 
   if (showChapterFive) {
@@ -382,7 +429,30 @@ export default function ChapterFourPage({ onBack }) {
         overflow: 'hidden',
       }}
     >
-      <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; }`}</style>
+      <style>{`
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes warningPulse {
+          0%, 100% {
+            box-shadow: 0 0 35px rgba(220, 38, 38, 0.55), inset 0 0 24px rgba(220, 38, 38, 0.2);
+            transform: scale(1);
+          }
+          50% {
+            box-shadow: 0 0 75px rgba(239, 68, 68, 0.9), inset 0 0 36px rgba(239, 68, 68, 0.35);
+            transform: scale(1.015);
+          }
+        }
+        @keyframes warningFlash {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.45; }
+        }
+        @keyframes warningShake {
+          0%, 100% { transform: translateX(0); }
+          20% { transform: translateX(-4px); }
+          40% { transform: translateX(4px); }
+          60% { transform: translateX(-3px); }
+          80% { transform: translateX(3px); }
+        }
+      `}</style>
       <RedConfetti />
       <div
         className="relative z-10 w-full max-w-xl rounded-3xl bg-neutral-900/80 border border-red-900/40 shadow-[0_0_50px_rgba(220,38,38,0.18)] backdrop-blur-xl p-6 sm:p-8 space-y-5"
@@ -466,7 +536,7 @@ export default function ChapterFourPage({ onBack }) {
               width: '100%',
             }}
           >
-            {VOICE_GREETINGS.map((item) => (
+            {visibleGreetings.map((item) => (
               <VoiceGreetingCard
                 key={item.id}
                 item={item}
@@ -549,6 +619,110 @@ export default function ChapterFourPage({ onBack }) {
           </button>
         </div>
       </div>
+
+      {showWarningAlert && (
+        <div
+          onClick={() => {
+            setShowWarningAlert(false);
+            setWarningDismissed(true);
+          }}
+          className="fixed inset-0 z-40 flex items-center justify-center p-4"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 40,
+            background: 'rgba(69, 10, 10, 0.78)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px',
+            animation: 'warningFlash 1.2s ease-in-out infinite',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-md w-full rounded-3xl bg-neutral-950/95 border-2 border-red-500 p-7 text-center space-y-6"
+            style={{
+              position: 'relative',
+              maxWidth: '448px',
+              width: '100%',
+              borderRadius: '24px',
+              background: 'rgba(10, 10, 10, 0.96)',
+              border: '2px solid #ef4444',
+              padding: '28px',
+              textAlign: 'center',
+              animation: 'warningPulse 1.4s ease-in-out infinite, warningShake 0.45s ease-in-out 1',
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                background: 'rgba(220, 38, 38, 0.25)',
+                border: '1px solid rgba(248, 113, 113, 0.7)',
+                color: '#fca5a5',
+                fontSize: '11px',
+                fontWeight: 800,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                animation: 'warningFlash 0.9s ease-in-out infinite',
+              }}
+            >
+              <span>⚠</span>
+              <span>Incoming Transmission</span>
+              <span>⚠</span>
+            </div>
+
+            <div
+              style={{
+                fontSize: '30px',
+                lineHeight: 1.15,
+                fontWeight: 900,
+                textTransform: 'uppercase',
+                letterSpacing: '-0.02em',
+                color: '#ffffff',
+                textShadow: '0 0 24px rgba(239, 68, 68, 0.9), 0 0 48px rgba(220, 38, 38, 0.6)',
+                marginTop: '16px',
+              }}
+            >
+              Warning, There&apos;s more voice message coming.
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                marginTop: '24px',
+              }}
+            >
+              <button
+                type="button"
+                onClick={handleListenClick}
+                className="cursor-pointer active:scale-95 transition-transform"
+                style={{
+                  padding: '14px 32px',
+                  borderRadius: '14px',
+                  background: 'linear-gradient(135deg, #ef4444, #b91c1c)',
+                  border: '1px solid #fca5a5',
+                  color: '#ffffff',
+                  fontSize: '13px',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.14em',
+                  boxShadow: '0 0 28px rgba(239, 68, 68, 0.75)',
+                  cursor: 'pointer',
+                }}
+              >
+                Listen
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {enlargedAvatar && (
         <div
